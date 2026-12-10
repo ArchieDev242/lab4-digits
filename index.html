@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang = "uk">
+<head>
+  <meta charset = "utf-8">
+  <meta name = "viewport" content = "width=device-width, initial-scale=1">
+  <title>Lab4 – MNIST WebAssembly</title>
+  <link rel = "stylesheet" href = "css/camera.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class = "app-header">
+    <div>
+      <h1>Розпізнавання цифр</h1>
+      <p class = "subtitle">Lab4 · Edge Impulse -> WebAssembly</p>
+    </div>
+  </header>
+
+  <main class = "home">
+    <!-- Pages -->
+    <a class = "card link-card" href = "camera.html">
+      <h2 class = "card-title">Камера / фото</h2>
+      <p>Розпізнавання рукописної цифри з камери або завантаженого фото.</p>
+      <span class = "btn btn-primary">Відкрити</span>
+    </a>
+
+    <!-- About -->
+    <section class = "card">
+      <h2 class = "card-title">Про модель</h2>
+      <ul class = "info-list">
+        <li>Датасет: MNIST, вхід 28×28 у відтінках сірого</li>
+        <li>Класи: 0–9</li>
+        <li>Інференс локально в браузері через WebAssembly</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

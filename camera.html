@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang = "uk">
+<head>
+  <meta charset = "utf-8">
+  <meta name = "viewport" content = "width=device-width, initial-scale=1">
+  <title>Lab4 – MNIST WebAssembly</title>
+  <link rel = "stylesheet" href = "css/camera.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class = "app-header">
+    <div>
+      <h1>Розпізнавання цифр</h1>
+      <p class = "subtitle">Lab4 · Edge Impulse -> WebAssembly</p>
+    </div>
+    <div id = "status" class = "status">Завантаження моделі…</div>
+  </header>
+
+  <main class = "layout">
+    <!-- Source -->
+    <section class = "card">
+      <h2 class = "card-title">Джерело</h2>
+
+      <div id = "wrap">
+        <div id = "placeholder" class = "placeholder">
+          Увімкни камеру або завантаж фото з цифрою
+        </div>
+        <video id = "video" class = "hidden" autoplay playsinline muted></video>
+        <img id = "photo" class = "hidden" alt = "">
+        <div id = "roi" class = "hidden"></div>
+      </div>
+
+      <div class = "toolbar">
+        <button id = "cam_btn" class = "btn btn-primary">Увімкнути камеру</button>
+        <button id = "stop_btn" class = "btn" disabled>Зупинити</button>
+        <label class = "btn">
+          Завантажити фото
+          <input type = "file" id = "file_input" class = "hidden" accept = "image/*">
+        </label>
+      </div>
+
+      <!-- Settings -->
+      <div class = "settings">
+        <label class = "field">
+          <span class = "field-label">
+            Розмір рамки
+            <span id = "roi_size_value" class = "field-value">60%</span>
+          </span>
+          <input type = "range" id = "roi_size" min = "20" max = "100" value = "60">
+        </label>
+
+        <label class = "check">
+          <input type = "checkbox" id = "preprocess_toggle" checked>
+          Обробка як у MNIST (контраст, центрування, товщина)
+        </label>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <aside class = "card result-card">
+      <h2 class = "card-title">Результат</h2>
+
+      <div class = "prediction">
+        <div id = "top_label">–</div>
+        <div id = "confidence">&nbsp;</div>
+      </div>
+
+      <div id = "bars"></div>
+
+      <div class = "model-input">
+        <canvas id = "input_canvas" width = "28" height = "28"></canvas>
+        <div>
+          <div class = "field-label">Вхід моделі (28×28)</div>
+          <div id = "infer_time" class = "muted"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- classifier.js must load before edge-impulse-standalone.js -->
+  <script src = "js/classifier.js"></script>
+  <script src = "edge-impulse-standalone.js"></script>
+  <script src = "js/camera.js"></script>
+</body>
+</html>
